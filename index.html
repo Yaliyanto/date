@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajak Jalan 🙂</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    /* card wrapper buat efek border gradient */
+    .card-wrapper {
+      background: linear-gradient(135deg, #43cea2, #667eea);
+      padding: 2px;
+      border-radius: 22px;
+      animation: fadeIn 1s ease;
+    }
+
+    .card {
+      background: white;
+      padding: 38px 42px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 420px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 26px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      box-shadow: 0 8px 20px rgba(67, 206, 162, 0.45);
+      margin-right: 18px;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #444;
+      position: fixed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-wrapper">
+    <div class="card" id="card">
+      <h1>Sara, Sabtu / Minggu kita jalan lagi ya</h1>
+      <p>
+        Bebas mau konsepnya apa,<br />
+        yang penting jalan dulu 🙂
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn">Ya, oke</button>
+        <button id="noBtn">Tidak</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+
+    function moveNoBtn() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = noBtn.getBoundingClientRect();
+
+      const padding = 40;
+
+      const maxX = vw - rect.width - padding;
+      const maxY = vh - rect.height - padding;
+
+      const x = Math.random() * maxX + padding;
+      const y = Math.random() * maxY + padding;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoBtn);
+
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1>Deal! 🥰</h1>
+        <p>Aku tunggu ya. Jangan lupa senyum 😉</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
